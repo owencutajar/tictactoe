@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <h1>Tic Tac Toe</h1>
+    </header>
+
+    <main>
+      <p id="status" class="status" aria-live="polite">Your turn</p>
+
+      <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board">
+        <button class="cell" data-index="0" role="gridcell" aria-label="Cell 1"></button>
+        <button class="cell" data-index="1" role="gridcell" aria-label="Cell 2"></button>
+        <button class="cell" data-index="2" role="gridcell" aria-label="Cell 3"></button>
+        <button class="cell" data-index="3" role="gridcell" aria-label="Cell 4"></button>
+        <button class="cell" data-index="4" role="gridcell" aria-label="Cell 5"></button>
+        <button class="cell" data-index="5" role="gridcell" aria-label="Cell 6"></button>
+        <button class="cell" data-index="6" role="gridcell" aria-label="Cell 7"></button>
+        <button class="cell" data-index="7" role="gridcell" aria-label="Cell 8"></button>
+        <button class="cell" data-index="8" role="gridcell" aria-label="Cell 9"></button>
+      </div>
+
+      <div class="scores">
+        <div class="score-card">
+          <span class="score-label">You</span>
+          <span id="score-x" class="score-value">0</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Draws</span>
+          <span id="score-draw" class="score-value">0</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Computer</span>
+          <span id="score-o" class="score-value">0</span>
+        </div>
+      </div>
+
+      <button id="reset" class="reset-btn" type="button">New Game</button>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

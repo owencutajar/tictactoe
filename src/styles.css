@@ -1,0 +1,156 @@
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --accent-x: #e94560;
+  --accent-o: #0f9b8e;
+  --text: #eaeaea;
+  --muted: #8b8b9e;
+  --cell-bg: #0f3460;
+  --cell-hover: #1a4a7a;
+  --win-glow: rgba(233, 69, 96, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.titlebar {
+  padding: 52px 24px 8px;
+  text-align: center;
+}
+
+.titlebar h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px 32px;
+  -webkit-app-region: no-drag;
+}
+
+.status {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+  min-height: 1.5em;
+  transition: color 0.2s;
+}
+
+.status.winner {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(320px, 80vw);
+  aspect-ratio: 1;
+  margin-bottom: 28px;
+}
+
+.cell {
+  background: var(--cell-bg);
+  border: none;
+  border-radius: 14px;
+  font-size: 3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.2s;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:hover:not(:disabled) {
+  background: var(--cell-hover);
+  transform: scale(1.03);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: var(--accent-x);
+}
+
+.cell.o {
+  color: var(--accent-o);
+}
+
+.cell.winning {
+  box-shadow: 0 0 20px var(--win-glow);
+  background: #1e3a5f;
+}
+
+.scores {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  width: min(320px, 80vw);
+}
+
+.score-card {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.reset-btn {
+  background: var(--accent-x);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.reset-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.reset-btn:active {
+  transform: scale(0.98);
+}
